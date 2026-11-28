@@ -17,4 +17,5 @@ def get_permission_query_conditions(user):
         return None
 
     # Restrict other users to only see records they created
-    return f"`tabNextAI Usage Log`.owner = '{user}' OR `tabNextAI Usage Log`.user = '{user}'"
+    user = frappe.db.escape(user)
+    return f"(`tabNextAI Usage Log`.owner = {user} OR `tabNextAI Usage Log`.user = {user})"

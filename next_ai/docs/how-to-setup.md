@@ -19,11 +19,15 @@ Click it, and a prompt will appear with your API Key. **Copy this key**.
 
 ## **Integrating Gemini with NextAI**
 
-Once you have the API Key, go to the **NextAI Setting** doctype:
+Once you have the API Key:
 
-- Paste the **API Key** into the **API Key** field.  
-- If you have a premium subscription, check the Is Subscription checkbox; otherwise, leave it unchecked.
-- Choose the model you created earlier from the dropdown.
+1. Open **NextAI Provider** → **New**, enter a name (e.g. *Gemini*), choose the **Platform**, paste the **API Key** and save.
+2. Click **Test Connection** to verify the key, and **Sync Models** to add the models your key can use.
+3. Open **NextAI Settings**, choose the provider as **Default Provider** and pick a **Model**.
+4. (Optional) For Gemini, check **Is Subscription** if you have a paid plan.
+5. (Optional) Add **Fallback Models**, for example a Claude or local Ollama model to use when Gemini's free-tier limit is reached.
+
+The same steps work for OpenAI, Anthropic (Claude), Groq, Ollama and OpenAI-compatible services.
 
 ![NextAI Setting](image-2.png)
 

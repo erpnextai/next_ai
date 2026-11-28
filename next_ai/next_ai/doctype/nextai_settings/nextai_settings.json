@@ -7,14 +7,16 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "provider",
   "platform",
   "column_break_klhgl",
   "model_name",
   "auto_switch_model_on_rpm",
+  "fallback_section",
+  "fallback_models",
   "key_settings_section",
-  "api_key",
-  "column_break_aba1z",
   "is_subscription",
+  "column_break_aba1z",
   "is_free",
   "help_tab",
   "about",
@@ -23,13 +25,26 @@
  ],
  "fields": [
   {
-   "default": "Gemini",
+   "fieldname": "provider",
+   "fieldtype": "Link",
+   "label": "Default Provider",
+   "options": "NextAI Provider",
+   "reqd": 1,
+   "description": "Configure API keys under <b>NextAI Provider</b>."
+  },
+  {
    "fieldname": "platform",
    "fieldtype": "Select",
-   "in_list_view": 1,
+   "in_list_view": 0,
    "label": "Platform",
-   "options": "Gemini",
-   "reqd": 1
+   "options": "Gemini\nOpenAI\nAnthropic\nGroq\nOllama\nOpenAI Compatible",
+   "reqd": 0,
+   "read_only": 1,
+   "fetch_from": "provider.platform"
+  },
+  {
+   "fieldname": "column_break_klhgl",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "model_name",
@@ -37,49 +52,53 @@
    "in_list_view": 1,
    "label": "Model Name",
    "options": "NextAI Model Info",
-   "reqd": 1
+   "reqd": 1,
+   "description": "Default model. Only active models of the selected provider's platform are listed. Use <b>Sync Models</b> on the provider to add more."
+  },
+  {
+   "default": "1",
+   "description": "Recommended for free-tier users: when the default model hits its rate limit (RPM) or is unavailable, NextAI automatically tries the other active models of the same platform.",
+   "fieldname": "auto_switch_model_on_rpm",
+   "fieldtype": "Check",
+   "label": "Auto switch to another model of the same provider on errors"
+  },
+  {
+   "fieldname": "fallback_section",
+   "fieldtype": "Section Break",
+   "label": "Fallback Models",
+   "description": "Tried in order when the default model (and, if enabled, the auto-switch models) fail. Can use other providers, e.g. fall back from Gemini to Claude or a local Ollama model."
+  },
+  {
+   "fieldname": "fallback_models",
+   "fieldtype": "Table",
+   "label": "Fallback Models",
+   "options": "NextAI Fallback Model"
   },
   {
    "fieldname": "key_settings_section",
    "fieldtype": "Section Break",
-   "label": "Key Settings"
-  },
-  {
-   "description": "You can generate an API key for Gemini by visiting the following link: https://aistudio.google.com/apikey",
-   "fieldname": "api_key",
-   "fieldtype": "Password",
-   "in_list_view": 1,
-   "label": "API Key",
-   "reqd": 1
-  },
-  {
-   "fieldname": "column_break_aba1z",
-   "fieldtype": "Column Break"
+   "label": "Gemini Plan",
+   "depends_on": "eval:doc.platform=='Gemini'"
   },
   {
    "default": "0",
    "description": "Check if the API key is a subscription key",
    "fieldname": "is_subscription",
    "fieldtype": "Check",
-   "label": "Is Subscription"
+   "label": "Is Subscription",
+   "depends_on": "eval:doc.platform=='Gemini'"
+  },
+  {
+   "fieldname": "column_break_aba1z",
+   "fieldtype": "Column Break"
   },
   {
    "default": "1",
    "description": "Check if the API key is a free key.",
    "fieldname": "is_free",
    "fieldtype": "Check",
-   "label": "Is Free"
-  },
-  {
-   "fieldname": "column_break_klhgl",
-   "fieldtype": "Column Break"
-  },
-  {
-   "default": "1",
-   "description": "Recommended for Free Tier Users:\nIf you're using the free plan, this feature will automatically switch to another available model when the current one reaches its limit, so your requests can still be handled.\n\nNote: If all available models also reach their RPM limit, it's recommended to purchase a subscription for uninterrupted access.",
-   "fieldname": "auto_switch_model_on_rpm",
-   "fieldtype": "Check",
-   "label": "Automatically switch the model when the RPM threshold is exceeded."
+   "label": "Is Free",
+   "depends_on": "eval:doc.platform=='Gemini'"
   },
   {
    "fieldname": "help_tab",
@@ -108,7 +127,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-09-20 19:58:12.595878",
+ "modified": "2026-11-26 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Next AI",
  "name": "NextAI Settings",

@@ -1,3 +1,5 @@
+import re
+
 MARKDOWN = """
 You are a helpful AI assistant. Your task is to assist users by providing accurate and relevant information based on the input provided. Always strive to be clear, concise, and helpful in your responses. you have to generate a response in the markdown format only. Follow the instructions below:
 
@@ -132,3 +134,17 @@ You are an expert data parser. Your task is to extract and structure information
 # User Input
 {input}
 """
+
+INPUT_PLACEHOLDER = re.compile(r"\{input\}", flags=re.IGNORECASE)
+
+
+def render_prompt(template: str, user_input: str) -> str:
+    """Insert the user's input into a prompt template.
+
+    Uses a case-insensitive placeholder replace instead of str.format(), so
+    `{Input}` works (NextAI Prompt validation accepts any case) and other
+    braces in a custom prompt (e.g. a JSON example) don't raise KeyError.
+    The lambda keeps backslashes in the user input from being treated as
+    regex escapes.
+    """
+    return INPUT_PLACEHOLDER.sub(lambda _m: user_input or "", template or "")

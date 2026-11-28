@@ -1,7 +1,7 @@
 # NextAI - Frappe Custom App
 
 ## Summary
-**NextAI** is a custom Frappe app that seamlessly integrates with Google's **Gemini LLM models** to bring powerful AI-driven features into the **ERPNext ecosystem**. It is designed to improve content creation, automate routine tasks, and enhance overall business communication.
+**NextAI** is a custom Frappe app that brings LLMs (**Gemini, OpenAI, Claude, Groq, Ollama** and any **OpenAI-compatible** service) into the **ERPNext ecosystem**. It is designed to improve content creation, automate routine tasks, and enhance overall business communication.
 
 #### With **NextAI**, users can:
 - ✨ **Generate ready-to-use content** such as Terms & Conditions, policies, and other formal documents directly within text editor fields.
@@ -38,18 +38,23 @@ NextAI supports the following Frappe versions:
 * [How to configure the app? - Video](https://www.erpnextai.in/video)
 * [How to setup?](next_ai/docs/how-to-setup.md)
 
-1. There are two main doctypes you need to review:
+1. **`NextAI Provider`**: create one record per AI service you want to use and enter its API key (and Base URL where needed). Use **Test Connection** to verify it and **Sync Models** to pull the provider's current model list.
+2. **`NextAI Settings`**: pick the **Default Provider** and **Model**. Optionally add **Fallback Models** (from any provider) that are tried automatically when the default model is rate-limited or unavailable.
+3. **`NextAI Model Info`**: the list of models (Gemini, Claude and Groq defaults come from fixtures; others are added by **Sync Models**). Optionally enter per-token pricing to see estimated cost in the Usage Log.
+4. Make sure the user has the **`NextAI User`** or **`System Manager`** role. Only these users can use NextAI; this is enforced on the server as well.
 
-   * **`NextAI Model Info`** – The data for this doctype is fetched from fixtures. You simply need to run the migration.
-   * **`NextAI Settings`** – In this doctype, please configure your API key, select the appropriate model, and choose the platform. The process is straightforward and user-friendly.
+### Supported Providers
 
-2. Once the setup is complete, please ensure that the user has either the **`System Manager`** or **`NextAI User`** role. Only users with these roles will be able to access this feature.
+| Platform | What you need |
+|---|---|
+| Gemini | API key from [Google AI Studio](https://aistudio.google.com/apikey) (free tier available) |
+| OpenAI | API key from [platform.openai.com](https://platform.openai.com/api-keys) |
+| Anthropic (Claude) | API key from the [Claude Console](https://console.anthropic.com/) |
+| Groq | API key from [console.groq.com](https://console.groq.com/keys) |
+| Ollama | A running Ollama server (self-hosted; data stays on your infrastructure). Base URL defaults to `http://localhost:11434` |
+| OpenAI Compatible | Base URL (+ key) of any OpenAI-compatible API: OpenRouter, DeepSeek, Together, LM Studio, vLLM, LiteLLM, ... |
 
-
-
-Here's a more polite and professional version of your content:
-
----
+> **Upgrading from an older version:** `bench migrate` automatically moves your existing Gemini API key from NextAI Settings into a new `NextAI Provider` named *Gemini*.
 
 ### Supported Field Types
 
@@ -73,7 +78,8 @@ If you have any questions or require support, please feel free to raise a ticket
 
 ## Future Updates
 
-- Currently, we support **Gemini**. In future releases, we plan to add support for **ChatGPT** and **GROQ**.
+- Preview / accept / regenerate dialog and quick actions (fix grammar, shorten, change tone, translate).
+- Document-aware generation (use the current document's data in prompts).
 - We are also planning to introduce **AI-enhanced personal chat** within the system.
 
 ## 🌍 Join Our Community  

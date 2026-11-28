@@ -8,7 +8,13 @@ requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
-    "langchain-google-genai~=2.1.4"
+    # Pinned to the langchain-core 0.3 line: the 1.x provider packages need
+    # langchain-core 1.x, which langchain-google-genai 2.1 does not support.
+    "langchain-google-genai==2.1.5",  # exact: providers._bound_gemini_client relies on its internals
+    "langchain-openai~=0.3.24",
+    "langchain-anthropic~=0.3.15",
+    "langchain-groq~=0.3.2",
+    "langchain-ollama~=0.3.3",
 ]
 
 [build-system]

@@ -12,7 +12,9 @@ def execute(filters=None):
         SELECT 
             DATE(usage_at) AS usage_date,
             DATE_FORMAT(usage_at, '%%b %%d') AS month_day,
-            COUNT(*) AS usage_count
+            COUNT(*) AS usage_count,
+            SUM(IFNULL(total_tokens, 0)) AS total_tokens,
+            SUM(IFNULL(estimated_cost, 0)) AS estimated_cost
         FROM 
             `tabNextAI Usage Log`
         WHERE 1=1
@@ -65,6 +67,8 @@ def execute(filters=None):
         {"label": _("Usage Date"), "fieldname": "usage_date", "fieldtype": "Date", "width": 120},
         {"label": _("Month Day"), "fieldname": "month_day", "fieldtype": "Data", "width": 100},
         {"label": _("Usage Count"), "fieldname": "usage_count", "fieldtype": "Int", "width": 120},
+        {"label": _("Total Tokens"), "fieldname": "total_tokens", "fieldtype": "Int", "width": 130},
+        {"label": _("Estimated Cost (USD)"), "fieldname": "estimated_cost", "fieldtype": "Float", "precision": 4, "width": 160},
     ]
 
     return columns, data

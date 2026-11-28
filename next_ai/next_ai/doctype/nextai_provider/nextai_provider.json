@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "creation": "2026-11-26 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "provider_name",
+  "platform",
+  "column_break_prov1",
+  "enabled",
+  "connection_section",
+  "api_key",
+  "base_url",
+  "column_break_prov2",
+  "request_timeout",
+  "help_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "provider_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Provider Name",
+   "reqd": 1,
+   "unique": 1,
+   "description": "A name for this connection, e.g. Gemini, OpenAI, OpenRouter, Local Ollama."
+  },
+  {
+   "fieldname": "platform",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Platform",
+   "options": "Gemini\nOpenAI\nAnthropic\nGroq\nOllama\nOpenAI Compatible",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_prov1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Connection"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "length": 512
+  },
+  {
+   "fieldname": "base_url",
+   "fieldtype": "Data",
+   "label": "Base URL",
+   "depends_on": "eval:['OpenAI','Anthropic','Groq','Ollama','OpenAI Compatible'].includes(doc.platform)",
+   "mandatory_depends_on": "eval:doc.platform=='OpenAI Compatible'",
+   "description": "Leave empty to use the platform's official endpoint. Required for OpenAI Compatible (e.g. https://openrouter.ai/api/v1). For Ollama defaults to http://localhost:11434."
+  },
+  {
+   "fieldname": "column_break_prov2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "60",
+   "description": "Seconds to wait for the provider before giving up.",
+   "fieldname": "request_timeout",
+   "fieldtype": "Int",
+   "label": "Request Timeout",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "help_html",
+   "fieldtype": "HTML",
+   "label": "Help"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-26 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Next AI",
+ "name": "NextAI Provider",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:provider_name",
+ "naming_rule": "By fieldname",
+ "allow_rename": 1,
+ "track_changes": 1,
+ "title_field": "provider_name"
+}

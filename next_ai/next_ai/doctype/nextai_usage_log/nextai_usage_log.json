@@ -9,10 +9,17 @@
  "field_order": [
   "platform",
   "usage_at",
+  "provider",
   "column_break_bh6ee",
   "model_name",
   "sub_type",
   "user",
+  "token_section",
+  "input_tokens",
+  "output_tokens",
+  "column_break_tok",
+  "total_tokens",
+  "estimated_cost",
   "section_break_gj9pe",
   "question",
   "prompt",
@@ -38,8 +45,29 @@
    "read_only": 1
   },
   {
+   "fieldname": "provider",
+   "fieldtype": "Link",
+   "label": "Provider",
+   "options": "NextAI Provider",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
    "fieldname": "column_break_bh6ee",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "model_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Model Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sub_type",
+   "fieldtype": "Data",
+   "label": "Sub Type",
+   "read_only": 1
   },
   {
    "fieldname": "user",
@@ -48,6 +76,41 @@
    "label": "User",
    "options": "User",
    "read_only": 1
+  },
+  {
+   "fieldname": "token_section",
+   "fieldtype": "Section Break",
+   "label": "Tokens & Cost"
+  },
+  {
+   "fieldname": "input_tokens",
+   "fieldtype": "Int",
+   "label": "Input Tokens",
+   "read_only": 1
+  },
+  {
+   "fieldname": "output_tokens",
+   "fieldtype": "Int",
+   "label": "Output Tokens",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_tok",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_tokens",
+   "fieldtype": "Int",
+   "label": "Total Tokens",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "estimated_cost",
+   "fieldtype": "Float",
+   "label": "Estimated Cost (USD)",
+   "read_only": 1,
+   "precision": "6"
   },
   {
    "collapsible": 1,
@@ -78,19 +141,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "model_name",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Model Name",
-   "read_only": 1
-  },
-  {
-   "fieldname": "sub_type",
-   "fieldtype": "Data",
-   "label": "Sub Type",
-   "read_only": 1
-  },
-  {
    "collapsible": 1,
    "fieldname": "doc_details_section",
    "fieldtype": "Section Break",
@@ -117,7 +167,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-09-23 19:30:47.186823",
+ "modified": "2026-11-26 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Next AI",
  "name": "NextAI Usage Log",

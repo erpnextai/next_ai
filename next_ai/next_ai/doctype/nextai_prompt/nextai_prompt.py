@@ -76,7 +76,7 @@ class NextAIPrompt(Document):
 			if count == 0:
 				frappe.throw(_("The prompt must contain <b>{Input}</b> exactly once."))
 			elif count > 1:
-				frappe.throw(_("The prompt contains <b>{input}</b> {count} times. Only once is allowed.".format(count=count, input="{Input}")))
+				frappe.throw(_("The prompt contains <b>{0}</b> {1} times. Only once is allowed.").format("{Input}", count))
 
 
 
@@ -85,6 +85,7 @@ def get_field_type_fielname(ref_doctype:str):
 	"""
 	Get the field details of the given doctype.
 	"""
+	fieldtypes = ("Markdown Editor", "Small Text", "Long Text", "Text", "HTML Editor", "Text Editor", "Code")
 	query = """
 	SELECT
 		parent AS doc_type,
@@ -94,8 +95,8 @@ def get_field_type_fielname(ref_doctype:str):
 	FROM
 		`tabDocField`
 	WHERE
-		parent = '{ref_doctype}'
-		AND fieldtype IN ('Markdown Editor', 'Small Text', 'Long Text', 'Text', 'HTML Editor', 'Text Editor', 'Code')
+		parent = %(ref_doctype)s
+		AND fieldtype IN %(fieldtypes)s
 
 	UNION ALL
 
@@ -107,12 +108,11 @@ def get_field_type_fielname(ref_doctype:str):
 	FROM
 		`tabCustom Field`
 	WHERE
-		dt = '{ref_doctype}'
-		AND fieldtype IN ('Markdown Editor', 'Small Text', 'Long Text', 'Text', 'HTML Editor', 'Text Editor', 'Code')
+		dt = %(ref_doctype)s
+		AND fieldtype IN %(fieldtypes)s
 	ORDER BY label;
-	""".format(ref_doctype=ref_doctype)
-
-	data = frappe.db.sql(query, as_dict=True)
+	"""
+	data = frappe.db.sql(query, {"ref_doctype": ref_doctype, "fieldtypes": fieldtypes}, as_dict=True)
 	
 	temp = {}
 	for i in data:
@@ -127,33 +127,42 @@ def get_field_type_fielname(ref_doctype:str):
 
 
 @frappe.whitelist()
-def filter_user_field(doctype, txt, searchfield, start, page_len, filters):
+def filter_user_field(doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict | str | None = None):
+    # Always match on the user id; `searchfield` comes from the client and must
+    # never be put into SQL (and for Employee it would be the wrong column).
     user = frappe.session.user
     roles = frappe.get_roles(user)
+    txt = f"%{txt or ''}%"
+    start, page_len = frappe.utils.cint(start), frappe.utils.cint(page_len) or 20
 
-    # Case 1: System Manager → all employees
+    # Case 1: System Manager → all users
     if "System Manager" in roles:
-        return frappe.db.sql("""
+        return frappe.db.sql(
+            """
             SELECT name
             FROM `tabUser`
-            WHERE {searchfield} LIKE %s
+            WHERE name LIKE %s
             LIMIT %s, %s
-        """.format(searchfield=searchfield),
-        ("%%%s%%" % txt, start, page_len))
+            """,
+            (txt, start, page_len),
+        )
 
     # Find Employee linked with current user
     emp = frappe.db.get_value("Employee", {"user_id": user}, "name")
 
     if emp:
         # Case 2: user has Employee record → show employees reporting to them
-        return frappe.db.sql("""
+        return frappe.db.sql(
+            """
             SELECT user_id
             FROM `tabEmployee`
             WHERE (name = %s OR reports_to = %s)
-            AND {searchfield} LIKE %s
+            AND user_id IS NOT NULL
+            AND user_id LIKE %s
             LIMIT %s, %s
-        """.format(searchfield=searchfield),
-        (emp, emp, "%%%s%%" % txt, start, page_len))
+            """,
+            (emp, emp, txt, start, page_len),
+        )
 
     # Case 3: user has no Employee record → show only themselves
     return [(user,)]
@@ -166,7 +175,7 @@ def generate_prompt(field_type: str):
 
 
 @frappe.whitelist()
-def validate_enable_check(ref_doctype, field_name, user, is_user_specific):
+def validate_enable_check(ref_doctype: str, field_name: str, user: str | None = None, is_user_specific: int | str = 1):
 	duplicate = frappe.db.get_value(
 		"NextAI Prompt",
 		{
@@ -199,4 +208,5 @@ def get_permission_query_conditions(user):
         return None
 
     # Restrict other users to only see records they created
-    return f"`tabNextAI Prompt`.owner = '{user}' OR `tabNextAI Prompt`.user = '{user}'"
+    user = frappe.db.escape(user)
+    return f"(`tabNextAI Prompt`.owner = {user} OR `tabNextAI Prompt`.user = {user})"

@@ -3,14 +3,39 @@
 var usage_log_retention_days
 frappe.ui.form.on('NextAI Settings', {
 	refresh: function(frm){
+		frm.set_query("provider", function() {
+			return { filters: { enabled: 1 } };
+		});
 		frm.set_query("model_name", function() {
-        return {
-            filters: {
-                "is_active": 1,
-                "platform": frm.doc.platform
-            }
-        };
-    });
+			return {
+				filters: {
+					"is_active": 1,
+					"platform": frm.doc.platform
+				}
+			};
+		});
+		frm.set_query("provider", "fallback_models", function() {
+			return { filters: { enabled: 1 } };
+		});
+		frm.set_query("model_name", "fallback_models", function(doc, cdt, cdn) {
+			const row = locals[cdt][cdn];
+			return {
+				filters: {
+					"is_active": 1,
+					"platform": row.platform
+				}
+			};
+		});
+		if (!frm.doc.provider) {
+			frm.dashboard.set_headline_alert(
+				__("No provider configured yet. <a href='/app/nextai-provider/new'>Create a NextAI Provider</a> with your API key, then select it here."),
+				"orange"
+			);
+		}
+	},
+	provider: function(frm) {
+		// platform is fetched from the provider; the old model may not belong to it
+		frm.set_value("model_name", null);
 	},
 	onload: function(frm) {
 		usage_log_retention_days = frm.doc.usage_log_retention_days
@@ -44,5 +69,11 @@ frappe.ui.form.on('NextAI Settings', {
 
 
 
+	}
+});
+
+frappe.ui.form.on('NextAI Fallback Model', {
+	provider: function(frm, cdt, cdn) {
+		frappe.model.set_value(cdt, cdn, "model_name", null);
 	}
 });

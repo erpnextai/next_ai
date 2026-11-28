@@ -82,5 +82,61 @@
   "platform": "Gemini",
   "subscription_rpm": 0,
   "verbose": null
+ },
+ {
+  "docstatus": 0,
+  "doctype": "NextAI Model Info",
+  "free_rpd": 0,
+  "free_rpm": 0,
+  "is_active": 1,
+  "knowledge_cutoff": null,
+  "model_name": "claude-opus-5-5",
+  "modified": "2026-11-26 12:00:00.000000",
+  "name": "claude-opus-5-5",
+  "platform": "Anthropic",
+  "subscription_rpm": 0,
+  "verbose": "Claude Opus 5.5"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "NextAI Model Info",
+  "free_rpd": 0,
+  "free_rpm": 0,
+  "is_active": 1,
+  "knowledge_cutoff": null,
+  "model_name": "claude-sonnet-5-5",
+  "modified": "2026-11-26 12:00:00.000000",
+  "name": "claude-sonnet-5-5",
+  "platform": "Anthropic",
+  "subscription_rpm": 0,
+  "verbose": "Claude Sonnet 5.5"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "NextAI Model Info",
+  "free_rpd": 0,
+  "free_rpm": 0,
+  "is_active": 1,
+  "knowledge_cutoff": null,
+  "model_name": "claude-haiku-5-5",
+  "modified": "2026-11-26 12:00:00.000000",
+  "name": "claude-haiku-5-5",
+  "platform": "Anthropic",
+  "subscription_rpm": 0,
+  "verbose": "Claude Haiku 5.5"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "NextAI Model Info",
+  "free_rpd": 0,
+  "free_rpm": 0,
+  "is_active": 1,
+  "knowledge_cutoff": null,
+  "model_name": "openai/gpt-oss-120b",
+  "modified": "2026-11-26 12:00:00.000000",
+  "name": "openai/gpt-oss-120b",
+  "platform": "Groq",
+  "subscription_rpm": 0,
+  "verbose": "GPT-OSS 120B (Groq)"
  }
 ]
